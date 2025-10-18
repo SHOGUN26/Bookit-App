@@ -1,0 +1,133 @@
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "email":"dev2@gmail.com",
+  "familyName": "dev",
+  "givenName": "faiz"
+}
+
+###
+
+POST http://localhost:3000/api/companies
+Content-Type: application/json
+
+{
+  "email":"xavierdevtest@gmail.com",
+  "companyName": "saas xavierdev"
+}
+
+
+###
+GET http://localhost:3000/api/companies?email=xavierdevtest@gmail.com
+
+###
+
+DELETE http://localhost:3000/api/companies
+Content-Type: application/json
+
+
+{
+  "id":"cmfon5sfk0000pynzgjiefo7c"
+}
+###
+
+
+
+PATCH  http://localhost:3000/api/companies
+Content-Type: application/json
+
+{
+  "id":"cmfp4243y0000pya3tsly6r99",
+  "creatorEmail": "xavierdevtest@gmail.com",
+  "employeeEmail": "devdevops@gail.com",
+  "action": "DELETE"
+}
+
+###
+
+GET http://localhost:3000/api/employees?companyId=cmfossjtr0000pyu6ulkhl749
+
+###
+
+POST http://localhost:3000/api/rooms
+Content-Type: application/json
+
+{ 
+ "action": "SAVE_DATA",
+ "name": "room14", 
+ "capacity":"4", 
+ "description":"oklm",
+ "companyId":"cmfossjtr0000pyu6ulkhl749"
+}
+
+###
+
+POST http://localhost:3000/api/rooms
+Content-Type: application/json
+
+{ 
+  "action": "SAVE_IMAGE",
+ "imageUrl":"image.jpg",
+ "roomId":"cmfqkceu60000pyct05h20c6l"
+}
+
+###
+
+GET http://localhost:3000/api/rooms?companyId=cmfossjtr0000pyu6ulkhl749
+
+###
+
+DELETE  http://localhost:3000/api/rooms
+Content-Type: application/json
+
+{ 
+ "roomId":"cmfqt16jo0000py3rgp81009b"
+}
+
+
+###
+POST http://localhost:3000/api/reservations
+Content-Type: application/json
+
+{
+  "email": "xavierdevtest@gmail.com",
+  "roomId": "cmfr231t70003py4brvwtaxtc",
+  "reservationDate": "20/09/2025",
+  "timeSlots": [
+    "13:00-17:30",
+    "22:00-22:30"
+  ]
+}
+
+
+
+
+###
+POST http://localhost:3000/api/disponibilities
+Content-Type: application/json
+
+{
+  "roomId": "cmfr231t70003py4brvwtaxtc",
+  "reservationDate": "20/09/2025"
+}
+
+
+###
+
+
+GET http://localhost:3000/api/reservations?email=xavierdevtest@gmail.com
+
+
+### supprimer une réservation 
+
+DELETE  http://localhost:3000/api/reservations
+Content-Type: application/json
+
+{
+  "id": "cmfsp7p3t001ypy3mk80a8foo"
+}
+
+###
+
+DELETE  http://localhost:3000/api/cleanupReservations
